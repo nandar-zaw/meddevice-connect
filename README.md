@@ -1,5 +1,7 @@
 # MedDevice Connect
 
+[![CI](https://github.com/nandar-zaw/meddevice-connect/actions/workflows/ci.yaml/badge.svg?branch=main&event=push)](https://github.com/nandar-zaw/meddevice-connect/actions/workflows/ci.yaml)
+
 MedDevice Connect is a medical device connectivity and manufacturing test automation prototype. A Python virtual device emits synthetic motor telemetry. A Go backend stores readings in PostgreSQL and streams them to a browser dashboard. Operators can start, stop, and reset the simulated machine while viewers can monitor it.
 
 ![Operator dashboard receiving live temperature, vibration, and motor speed while the virtual device is running](docs/screenshots/dashboard-live.png)
