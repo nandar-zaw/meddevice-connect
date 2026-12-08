@@ -1,0 +1,42 @@
+name: Validate MedDevice Connect
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Unit and manufacturing validation tests
+        run: |
+          go test -race ./...
+          python -m unittest discover -s simulator -v
+          node --check web/dashboard.js
+      - name: Compose integration tests
+        env:
+          FAULT_AFTER_SAMPLES: '8'
+        run: |
+          ./scripts/init-env.sh
+          python -m pip install websockets==15.0.1
+          docker compose up --build -d --wait --wait-timeout 90
+          set -a
+          . ./.env
+          set +a
+          python scripts/smoke.py
+          ./scripts/check-audit.sh
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose logs --tail 100
+      - name: Remove test containers and data
+        if: always()
+        run: docker compose down -v

@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package meddevice.v1;
+option go_package = "meddevice.local/connect/gen;devicepb";
+
+service Telemetry {
+  rpc Publish(Reading) returns (Ack);
+}
+
+service Firmware {
+  rpc Apply(Command) returns (CommandResult);
+}
+
+enum State {
+  STATE_UNSPECIFIED = 0;
+  IDLE = 1;
+  RUNNING = 2;
+  STOPPED = 3;
+  FAULT = 4;
+}
+
+enum Action {
+  ACTION_UNSPECIFIED = 0;
+  START = 1;
+  STOP = 2;
+  RESET = 3;
+}
+
+message Reading {
+  string device_id = 1;
+  double temperature_c = 2;
+  double vibration_mm_s = 3;
+  int32 motor_rpm = 4;
+  State state = 5;
+}
+
+message Ack {}
+
+message Command {
+  Action action = 1;
+}
+
+message CommandResult {
+  State state = 1;
+}

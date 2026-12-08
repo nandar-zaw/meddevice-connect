@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #101820;
+  color: #edf4f5;
+  --panel: #19252e;
+  --line: #31444f;
+  --accent: #89e6c4;
+  --muted: #b2c4ce;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header, main { max-width: 75rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem); }
+header, .bench-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+header { border-bottom: 1px solid var(--line); }
+h1, h2 { margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.65rem); }
+h2 { font-size: 1.25rem; }
+.tag { display: block; margin-bottom: .4rem; color: var(--accent); font: .75rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .11em; }
+.panel, .metrics > div { background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; padding: 1.2rem; }
+form { display: grid; gap: 1rem; max-width: 25rem; }
+label { display: grid; gap: .3rem; color: var(--muted); }
+button, input, select { font: inherit; border: 1px solid var(--line); color: inherit; background: #101820; border-radius: .4rem; padding: .55rem .85rem; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary { color: #102821; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .8rem; }
+dt, th { color: var(--muted); }
+dd { margin: .5rem 0 0; font: 1.35rem ui-monospace, monospace; }
+.connection { color: var(--accent); font-size: .85rem; }
+.actions { display: flex; gap: .65rem; margin-top: 1rem; }
+.history { margin-top: 1rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; margin-top: .75rem; border-collapse: collapse; white-space: nowrap; }
+th, td { text-align: left; padding: .55rem; border-bottom: 1px solid var(--line); }
+td { font-variant-numeric: tabular-nums; }
+#notice:empty { display: none; }
+#notice { color: #ffda9e; }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedDevice Connect</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><span class="tag">Manufacturing bench</span><h1>MedDevice Connect</h1></div>
+    <button id="logout" hidden>Sign out</button>
+  </header>
+  <main>
+    <form id="login" class="panel">
+      <h2>Bench sign-in</h2>
+      <label>Account <select name="username"><option>operator</option><option>viewer</option></select></label>
+      <label>Demo password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="primary">Sign in</button>
+    </form>
+    <p id="notice" role="status"></p>
+    <section id="bench" hidden>
+      <div class="bench-heading">
+        <div><span class="tag">Simulated firmware</span><h2>Device bench-01</h2></div>
+        <span id="connection" class="connection" role="status">Connecting</span>
+      </div>
+      <dl class="metrics">
+        <div><dt>Temperature</dt><dd id="temperature">—</dd></div>
+        <div><dt>Vibration</dt><dd id="vibration">—</dd></div>
+        <div><dt>Motor speed</dt><dd id="motor">—</dd></div>
+        <div><dt>Firmware state</dt><dd id="state">—</dd></div>
+      </dl>
+      <section id="controls" class="panel" hidden>
+        <h2>Machine controls</h2>
+        <div class="actions">
+          <button class="primary" data-action="START">Start</button>
+          <button data-action="STOP">Stop</button>
+          <button data-action="RESET">Reset</button>
+        </div>
+      </section>
+      <section class="panel history">
+        <h2>Recent readings</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Received</th><th>Temp (°C)</th><th>Vibration (mm/s)</th><th>Motor (rpm)</th><th>State</th></tr></thead>
+            <tbody id="readings"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
